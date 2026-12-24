@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone | دنیای بازی</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0b16;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ background:#151528;padding:20px;
+ border-bottom:1px solid #292943;
+ position:sticky;top:0;z-index:5;
+}
+.logo{font-size:27px;font-weight:bold;color:#b66cff}
+.logo span{color:white}
+nav{display:flex;gap:20px;margin-top:17px;flex-wrap:wrap}
+nav a{color:#ccc;text-decoration:none;font-size:14px}
+.hero{
+ margin:20px;padding:28px 18px;border-radius:20px;
+ background:linear-gradient(135deg,#5520a0,#171b45);
+ text-align:center;
+}
+.hero h1{font-size:29px}
+.hero p{color:#ddd;line-height:2}
+button{
+ background:#9333ea;color:white;border:0;
+ border-radius:10px;padding:12px 20px;
+ font-size:15px;cursor:pointer;
+}
+section{padding:12px 18px}
+h2{font-size:21px}
+.search{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #393956;background:#17172b;
+ color:white;font-size:15px;
+}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.card{
+ background:#19192d;border:1px solid #292943;
+ padding:17px;border-radius:16px;text-align:center;
+}
+.emoji{font-size:38px}
+.card h3{font-size:16px}
+.card p{font-size:12px;color:#aaa;line-height:1.8}
+.gamebox{
+ background:#19192d;padding:20px;
+ border-radius:16px;text-align:center;
+}
+.gamebox input{
+ width:100%;padding:13px;margin:12px 0;
+ border-radius:10px;border:1px solid #444;
+ background:#101020;color:white;font-size:17px;
+}
+#message{color:#d5a5ff;min-height:25px}
+footer{
+ text-align:center;padding:30px;color:#777;
+ margin-top:30px;background:#121222;
+}
+@media(max-width:350px){
+ .games{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🎮 Game<span>Zone</span></div>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#games">بازی‌ها</a>
+  <a href="#guess">حدس عدد</a>
+ </nav>
+</header>
+
+<div class="hero" id="home">
+ <h1>به دنیای GameZone خوش آمدی!</h1>
+ <p>اینجا دنیای بازی، چالش و سرگرمیه.<br>
+ آماده‌ای خودت رو به چالش بکشی؟</p>
+ <a href="#games"><button>شروع سرگرمی 🚀</button></a>
+</div>
+
+<section id="games">
+ <h2>🔎 جست‌وجوی بازی</h2>
+ <input class="search" id="search"
+ placeholder="اسم بازی رو بنویس..."
+ oninput="searchGames()">
+
+ <h2>🎯 بازی‌های ما</h2>
+ <div class="games" id="gameList">
+  <div class="card" data-name="حدس عدد">
+   <div class="emoji">🔢</div>
+   <h3>حدس عدد</h3>
+   <p>عدد مخفی رو پیدا کن!</p>
+   <a href="#guess"><button>بازی کن</button></a>
+  </div>
+
+  <div class="card" data-name="معما">
+   <div class="emoji">🧩</div>
+   <h3>معما</h3>
+   <p>هوش خودت رو امتحان کن.</p>
+   <button onclick="riddle()">شروع معما</button>
+  </div>
+
+  <div class="card" data-name="سرگرمی">
+   <div class="emoji">🎲</div>
+   <h3>تاس شانس</h3>
+   <p>ببین شانست چطوره!</p>
+   <button onclick="dice()">انداختن تاس</button>
+   <p id="diceResult"></p>
+  </div>
+
+  <div class="card" data-name="دانستنی">
+   <div class="emoji">🧠</div>
+   <h3>دانستنی</h3>
+   <p>اطلاعات جالب و سرگرم‌کننده.</p>
+   <button onclick="fact()">مشاهده</button>
+   <p id="factResult"></p>
+  </div>
+ </div>
+</section>
+
+<section id="guess">
+ <h2>🔢 بازی حدس عدد</h2>
+ <div class="gamebox">
+  <p>من یک عدد بین ۱ تا ۱۰۰ انتخاب کردم!</p>
+  <p>می‌تونی پیداش کنی؟</p>
+  <input id="guessInput" type="number"
+   min="1" max="100" placeholder="عدد خودت رو وارد کن">
+  <button onclick="checkGuess()">بررسی عدد</button>
+  <p id="message"></p>
+  <p id="attempts">تعداد تلاش: ۰</p>
+  <button onclick="newGame()">بازی دوباره</button>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">GameZone 🎮</div>
+ <p>ساخته شده با علاقه به دنیای بازی‌ها</p>
+ <p>© 2026 GameZone</p>
+</footer>
+
+<script>
+let secret=Math.floor(Math.random()*100)+1;
+let count=0;
+let finished=false;
+
+function checkGuess(){
+ if(finished)return;
+ let value=Number(document.getElementById("guessInput").value);
+ let msg=document.getElementById("message");
+
+ if(!Number.isInteger(value)||value<1||value>100){
+  msg.textContent="یک عدد بین ۱ تا ۱۰۰ وارد کن!";
+  return;
+ }
+
+ count++;
+ document.getElementById("attempts").textContent="تعداد تلاش: "+count;
+
+ if(value===secret){
+  msg.textContent="🎉 آفرین! درست حدس زدی!";
+  finished=true;
+ }else if(value<secret){
+  msg.textContent="عدد من بزرگ‌تره! ⬆️";
+ }else{
+  msg.textContent="عدد من کوچک‌تره! ⬇️";
+ }
+}
+
+function newGame(){
+ secret=Math.floor(Math.random()*100)+1;
+ count=0;
+ finished=false;
+ document.getElementById("guessInput").value="";
+ document.getElementById("message").textContent="بازی جدید شروع شد!";
+ document.getElementById("attempts").textContent="تعداد تلاش: ۰";
+}
+
+function searchGames(){
+ let q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".card").forEach(card=>{
+  card.style.display=card.dataset.name.toLowerCase().includes(q)?"block":"none";
+ });
+}
+
+function dice(){
+ document.getElementById("diceResult").textContent=
+ "🎲 نتیجه: "+(Math.floor(Math.random()*6)+1);
+}
+
+function fact(){
+ let facts=[
+ "اختاپوس سه قلب دارد!",
+ "عسل در شرایط مناسب ماندگاری بسیار زیادی دارد!",
+ "زرافه زبان بلندی دارد!"
+ ];
+ document.getElementById("factResult").textContent=
+ facts[Math.floor(Math.random()*facts.length)];
+}
+
+function riddle(){
+ alert("چیست آن که دندان دارد اما غذا نمی‌خورد؟\nپاسخ: شانه!");
+}
+</script>
+
+</body>
+</html>
