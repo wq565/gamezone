@@ -1,217 +1,177 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="qU3awYMvauI7smHccLcnkryzZbQyAAsKBHEGv9bwjk8">
 <title>GameZone | دنیای بازی</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b0b16;color:white;
- font-family:Tahoma,Arial,sans-serif;
-}
-header{
- background:#151528;padding:20px;
- border-bottom:1px solid #292943;
- position:sticky;top:0;z-index:5;
-}
-.logo{font-size:27px;font-weight:bold;color:#b66cff}
-.logo span{color:white}
-nav{display:flex;gap:20px;margin-top:17px;flex-wrap:wrap}
-nav a{color:#ccc;text-decoration:none;font-size:14px}
-.hero{
- margin:20px;padding:28px 18px;border-radius:20px;
- background:linear-gradient(135deg,#5520a0,#171b45);
- text-align:center;
-}
-.hero h1{font-size:29px}
-.hero p{color:#ddd;line-height:2}
-button{
- background:#9333ea;color:white;border:0;
- border-radius:10px;padding:12px 20px;
- font-size:15px;cursor:pointer;
-}
-section{padding:12px 18px}
-h2{font-size:21px}
-.search{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #393956;background:#17172b;
- color:white;font-size:15px;
-}
-.games{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px;
-}
-.card{
- background:#19192d;border:1px solid #292943;
- padding:17px;border-radius:16px;text-align:center;
-}
-.emoji{font-size:38px}
-.card h3{font-size:16px}
-.card p{font-size:12px;color:#aaa;line-height:1.8}
-.gamebox{
- background:#19192d;padding:20px;
- border-radius:16px;text-align:center;
-}
-.gamebox input{
- width:100%;padding:13px;margin:12px 0;
- border-radius:10px;border:1px solid #444;
- background:#101020;color:white;font-size:17px;
-}
-#message{color:#d5a5ff;min-height:25px}
-footer{
- text-align:center;padding:30px;color:#777;
- margin-top:30px;background:#121222;
-}
-@media(max-width:350px){
- .games{grid-template-columns:1fr}
-}
+body{margin:0;background:#080b16;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#10162bea;backdrop-filter:blur(15px);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29304a}
+.logo{font-size:25px;font-weight:bold;color:#00eaff}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+button{border:0;cursor:pointer;font-family:inherit}
+.login{background:#00d9ff;color:#06111b;padding:10px 17px;border-radius:10px;font-weight:bold}
+.hero{margin:25px auto;padding:45px 25px;width:90%;max-width:1200px;border-radius:25px;background:linear-gradient(120deg,#192b60,#542a82,#102c45);box-shadow:0 0 35px #164b8b55}
+.hero h1{font-size:35px;margin:0 0 15px}
+.hero p{color:#d4dcff;line-height:2}
+.search{display:block;width:90%;max-width:500px;margin:25px auto;padding:15px;border-radius:12px;border:1px solid #343e60;background:#151c30;color:white;font-size:15px}
+.section{width:90%;max-width:1200px;margin:35px auto}
+.section h2{border-right:4px solid #00eaff;padding-right:12px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{background:#19233d;color:white;padding:10px 17px;border-radius:20px}
+.categories button.active{background:#00d9ff;color:#06111b}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.game{background:#131b30;border:1px solid #263653;border-radius:18px;overflow:hidden;transition:.25s}
+.game:hover{transform:translateY(-6px);border-color:#00eaff;box-shadow:0 8px 25px #00d9ff22}
+.cover{height:125px;display:grid;place-items:center;font-size:58px;background:linear-gradient(135deg,#203e75,#512e78)}
+.game-content{padding:15px}
+.game-content h3{margin:0 0 10px}
+.game-content p{color:#aab6d2;font-size:12px}
+.play{width:100%;padding:11px;background:#00d9ff;color:#07111e;border-radius:9px;font-weight:bold}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:20;padding:20px}
+.modal-box{background:#151e35;padding:25px;border-radius:18px;width:100%;max-width:500px}
+.modal-box input{width:100%;padding:12px;margin:8px 0;background:#0a1020;border:1px solid #34415f;border-radius:9px;color:white}
+.close{float:left;color:#fff;background:#34415f;padding:8px 12px;border-radius:8px}
+#gameArea{background:#0d1425;padding:20px;border-radius:15px;text-align:center;min-height:180px}
+#gameArea button{padding:12px;margin:7px;background:#00d9ff;border-radius:9px}
+footer{text-align:center;padding:35px;color:#8793ad}
+@media(max-width:600px){header{padding:13px 4%}nav{gap:9px}nav a{font-size:11px}.hero h1{font-size:26px}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">🎮 Game<span>Zone</span></div>
- <nav>
-  <a href="#home">خانه</a>
-  <a href="#games">بازی‌ها</a>
-  <a href="#guess">حدس عدد</a>
- </nav>
+<div class="logo">🎮 GameZone</div>
+<nav>
+<a href="#home">خانه</a>
+<a href="#games">بازی‌ها</a>
+<a href="#profile">پروفایل</a>
+<button class="login" onclick="openLogin()">ورود</button>
+</nav>
 </header>
 
-<div class="hero" id="home">
- <h1>به دنیای GameZone خوش آمدی!</h1>
- <p>اینجا دنیای بازی، چالش و سرگرمیه.<br>
- آماده‌ای خودت رو به چالش بکشی؟</p>
- <a href="#games"><button>شروع سرگرمی 🚀</button></a>
+<section class="hero" id="home">
+<h1>به دنیای GameZone خوش آمدی!</h1>
+<p>بازی کن، رکورد بزن، رقابت کن و قهرمان شو!<br>مجموعه‌ای از بازی‌های جذاب و سرگرم‌کننده منتظر تو هستند.</p>
+</section>
+
+<input class="search" id="search" placeholder="🔍 اسم بازی رو جست‌وجو کن..." oninput="renderGames()">
+
+<section class="section" id="games">
+<h2>🎮 بازی‌های GameZone</h2>
+<div class="categories" id="categories"></div>
+<div class="games" id="gamesList"></div>
+</section>
+
+<section class="section" id="profile">
+<h2>👤 پروفایل بازیکن</h2>
+<div class="game-content game">
+<p id="profileName">بازیکن مهمان</p>
+<p id="profileScore">امتیاز کل: ۰</p>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">بستن ✕</button>
+<h2 id="modalTitle">🎮 GameZone</h2>
+<div id="gameArea"></div>
+</div>
 </div>
 
-<section id="games">
- <h2>🔎 جست‌وجوی بازی</h2>
- <input class="search" id="search"
- placeholder="اسم بازی رو بنویس..."
- oninput="searchGames()">
-
- <h2>🎯 بازی‌های ما</h2>
- <div class="games" id="gameList">
-  <div class="card" data-name="حدس عدد">
-   <div class="emoji">🔢</div>
-   <h3>حدس عدد</h3>
-   <p>عدد مخفی رو پیدا کن!</p>
-   <a href="#guess"><button>بازی کن</button></a>
-  </div>
-
-  <div class="card" data-name="معما">
-   <div class="emoji">🧩</div>
-   <h3>معما</h3>
-   <p>هوش خودت رو امتحان کن.</p>
-   <button onclick="riddle()">شروع معما</button>
-  </div>
-
-  <div class="card" data-name="سرگرمی">
-   <div class="emoji">🎲</div>
-   <h3>تاس شانس</h3>
-   <p>ببین شانست چطوره!</p>
-   <button onclick="dice()">انداختن تاس</button>
-   <p id="diceResult"></p>
-  </div>
-
-  <div class="card" data-name="دانستنی">
-   <div class="emoji">🧠</div>
-   <h3>دانستنی</h3>
-   <p>اطلاعات جالب و سرگرم‌کننده.</p>
-   <button onclick="fact()">مشاهده</button>
-   <p id="factResult"></p>
-  </div>
- </div>
-</section>
-
-<section id="guess">
- <h2>🔢 بازی حدس عدد</h2>
- <div class="gamebox">
-  <p>من یک عدد بین ۱ تا ۱۰۰ انتخاب کردم!</p>
-  <p>می‌تونی پیداش کنی؟</p>
-  <input id="guessInput" type="number"
-   min="1" max="100" placeholder="عدد خودت رو وارد کن">
-  <button onclick="checkGuess()">بررسی عدد</button>
-  <p id="message"></p>
-  <p id="attempts">تعداد تلاش: ۰</p>
-  <button onclick="newGame()">بازی دوباره</button>
- </div>
-</section>
-
-<footer>
- <div class="logo">GameZone 🎮</div>
- <p>ساخته شده با علاقه به دنیای بازی‌ها</p>
- <p>© 2026 GameZone</p>
-</footer>
-
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<button class="close" onclick="document.getElementById('loginModal').style.display='none'">بستن ✕</button>
+<h2>ورود به GameZone</h2>
+<input id="username" placeholder="نام بازیکن">
+<button class="play" onclick="login()">ورود نمایشی</button>
+</div>
+</div>
 <script>
-let secret=Math.floor(Math.random()*100)+1;
-let count=0;
-let finished=false;
-
-function checkGuess(){
- if(finished)return;
- let value=Number(document.getElementById("guessInput").value);
- let msg=document.getElementById("message");
-
- if(!Number.isInteger(value)||value<1||value>100){
-  msg.textContent="یک عدد بین ۱ تا ۱۰۰ وارد کن!";
-  return;
- }
-
- count++;
- document.getElementById("attempts").textContent="تعداد تلاش: "+count;
-
- if(value===secret){
-  msg.textContent="🎉 آفرین! درست حدس زدی!";
-  finished=true;
- }else if(value<secret){
-  msg.textContent="عدد من بزرگ‌تره! ⬆️";
- }else{
-  msg.textContent="عدد من کوچک‌تره! ⬇️";
- }
+const games=[
+["🚗","مسابقه ماشین","مسابقه","car"],
+["🧟","فرار از زامبی","اکشن","zombie"],
+["⚔️","ماجراجویی RPG","ماجراجویی","rpg"],
+["⚽","فوتبال","ورزشی","football"],
+["🧠","حافظه قهرمان","فکری","memory"],
+["🎲","تاس شانس","سرگرمی","dice"],
+["🏀","بسکتبال","ورزشی","basket"],
+["🐍","مار کلاسیک","سرگرمی","snake"],
+["🔢","حدس عدد","فکری","guess"],
+["🧩","پازل رنگی","فکری","puzzle"],
+["🏃","پرش سریع","اکشن","jump"],
+["✊","سنگ کاغذ قیچی","سرگرمی","rps"]
+];
+const categories=["همه","مسابقه","اکشن","ماجراجویی","ورزشی","فکری","سرگرمی"];
+let current="همه",score=0;
+function renderGames(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("categories").innerHTML=categories.map(c=>`<button class="${current===c?'active':''}" onclick="current='${c}';renderGames()">${c}</button>`).join("");
+document.getElementById("gamesList").innerHTML=games.filter(g=>(current==="همه"||g[2]===current)&&g[1].toLowerCase().includes(q)).map(g=>`
+<div class="game"><div class="cover">${g[0]}</div><div class="game-content"><h3>${g[1]}</h3><p>${g[2]}</p><button class="play" onclick="startGame('${g[3]}')">▶ بازی کن</button></div></div>`).join("");
 }
-
-function newGame(){
- secret=Math.floor(Math.random()*100)+1;
- count=0;
- finished=false;
- document.getElementById("guessInput").value="";
- document.getElementById("message").textContent="بازی جدید شروع شد!";
- document.getElementById("attempts").textContent="تعداد تلاش: ۰";
+function openGame(title,html){document.getElementById("modalTitle").innerText=title;document.getElementById("gameArea").innerHTML=html;document.getElementById("modal").style.display="grid"}
+function closeModal(){document.getElementById("modal").style.display="none"}
+function addScore(n=10){score+=n;document.getElementById("profileScore").innerText="امتیاز کل: "+score}
+function startGame(id){
+if(id==="guess"){
+let n=Math.ceil(Math.random()*10);
+openGame("🔢 حدس عدد",`<p>یک عدد بین ۱ تا ۱۰ حدس بزن!</p><input id="guessInput" type="number" min="1" max="10"><button onclick="if(+guessInput.value===${n}){alert('آفرین! درست بود');addScore(10)}else alert('اشتباه بود! عدد ${n} بود')">بررسی</button>`);
 }
-
-function searchGames(){
- let q=document.getElementById("search").value.trim().toLowerCase();
- document.querySelectorAll(".card").forEach(card=>{
-  card.style.display=card.dataset.name.toLowerCase().includes(q)?"block":"none";
- });
+else if(id==="dice")openGame("🎲 تاس",`<h1 id="diceResult">🎲</h1><button onclick="diceResult.innerText='🎲 '+(Math.floor(Math.random()*6)+1);addScore(2)">تاس بنداز</button>`);
+else if(id==="rps")openGame("✊ سنگ کاغذ قیچی",`<p>انتخاب کن:</p>${["سنگ","کاغذ","قیچی"].map(x=>`<button onclick="rps('${x}')">${x}</button>`).join("")}<p id="rpsResult"></p>`);
+else if(id==="memory")memoryGame();
+else if(id==="football")openGame("⚽ پنالتی",`<p>یکی از گوشه‌ها رو انتخاب کن!</p>${["چپ","وسط","راست"].map(x=>`<button onclick="football('${x}')">${x}</button>`).join("")}<p id="footballResult"></p>`);
+else if(id==="car")carGame();
+else if(id==="jump")jumpGame();
+else if(id==="puzzle")openGame("🧩 پازل رنگ",`<p>رنگ درست رو انتخاب کن!</p><h2 id="colorTarget">آبی</h2>${["قرمز","آبی","سبز","زرد"].map(x=>`<button onclick="if('${x}'===colorTarget.innerText){addScore(5);alert('درست!')}else alert('دوباره تلاش کن')">${x}</button>`).join("")}`);
+else if(id==="basket")openGame("🏀 بسکتبال",`<h2>🏀</h2><p>روی پرتاب بزن و امتیاز بگیر!</p><button onclick="addScore(5);alert('پرتاب انجام شد!')">پرتاب</button>`);
+else if(id==="zombie")openGame("🧟 فرار از زامبی",`<h2>🧟‍♂️</h2><p>برای فرار سریع کلیک کن!</p><button onclick="addScore(3);alert('فرار کردی!')">فرار</button>`);
+else if(id==="rpg")openGame("⚔️ ماجراجویی RPG",`<h2>🌲 جنگل اسرارآمیز</h2><p>راهت رو انتخاب کن.</p><button onclick="addScore(5);alert('گنج پیدا کردی!')">جست‌وجوی جنگل</button><button onclick="alert('به دهکده برگشتی')">رفتن به دهکده</button>`);
+else if(id==="snake")snakeGame();
 }
-
-function dice(){
- document.getElementById("diceResult").textContent=
- "🎲 نتیجه: "+(Math.floor(Math.random()*6)+1);
+function rps(x){
+let a=["سنگ","کاغذ","قیچی"][Math.floor(Math.random()*3)];
+let win=x===a?"مساوی":(x==="سنگ"&&a==="قیچی"||x==="کاغذ"&&a==="سنگ"||x==="قیچی"&&a==="کاغذ")?"بردی!":"باختی!";
+document.getElementById("rpsResult").innerText="کامپیوتر: "+a+" | "+win;
+if(win==="بردی!")addScore(5);
 }
-
-function fact(){
- let facts=[
- "اختاپوس سه قلب دارد!",
- "عسل در شرایط مناسب ماندگاری بسیار زیادی دارد!",
- "زرافه زبان بلندی دارد!"
- ];
- document.getElementById("factResult").textContent=
- facts[Math.floor(Math.random()*facts.length)];
+function football(x){
+let a=["چپ","وسط","راست"][Math.floor(Math.random()*3)];
+document.getElementById("footballResult").innerText=x===a?"گل زدی!":"دروازه‌بان گرفت!";
+if(x!==a)addScore(5);
 }
-
-function riddle(){
- alert("چیست آن که دندان دارد اما غذا نمی‌خورد؟\nپاسخ: شانه!");
+function login(){
+let name=document.getElementById("username").value.trim();
+if(!name)return alert("نامت رو وارد کن");
+document.getElementById("profileName").innerText="بازیکن: "+name;
+document.getElementById("loginModal").style.display="none";
 }
+function openLogin(){document.getElementById("loginModal").style.display="grid"}
+function memoryGame(){
+let a=["🍎","🚗","⚽","🐱","🍎","🚗","⚽","🐱"].sort(()=>Math.random()-.5),first=null,done=0;
+openGame("🧠 حافظه",`<p>دو کارت مشابه پیدا کن!</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="cards">${a.map((x,i)=>`<button id="c${i}" onclick="flip(${i})">❔</button>`).join("")}</div>`);
+window.flip=function(i){
+let b=document.getElementById("c"+i);if(b.innerText!=="❔")return;b.innerText=a[i];
+if(first===null)first=i;else{let f=first;first=null;if(a[f]===a[i]){done+=2;addScore(5);if(done===8)alert("برنده شدی!")}else setTimeout(()=>{document.getElementById("c"+f).innerText="❔";b.innerText="❔"},700)}
+}
+}
+function carGame(){
+openGame("🚗 مسابقه ماشین",`<h2>🏁 مسابقه</h2><p>برای حرکت ماشین کلیک کن و امتیاز بگیر!</p><h1 id="carPos">🚗</h1><button onclick="carPos.innerText+=' ➡️';addScore(1)">گاز بده!</button>`);
+}
+function jumpGame(){
+openGame("🏃 پرش سریع",`<h1 id="jumpChar">🏃</h1><p>از مانع بپر!</p><button onclick="jumpChar.innerText='🦘';addScore(2);setTimeout(()=>jumpChar.innerText='🏃',500)">پرش!</button>`);
+}
+function snakeGame(){
+let pos=0;
+openGame("🐍 مار",`<h2 id="snakePos">🐍</h2><p>مار رو حرکت بده!</p><button onclick="pos++;snakePos.innerText='🐍'.repeat(Math.min(pos,15));addScore(1)">⬅️ حرکت</button>`);
+}
+renderGames();
 </script>
-
 </body>
 </html>
+
+ 
+<footer>© 2026 GameZone | دنیای بازی‌ها</footer>
