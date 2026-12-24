@@ -87,8 +87,10 @@ footer{text-align:center;padding:35px;color:#8793ad}
 <div class="modal-box">
 <button class="close" onclick="document.getElementById('loginModal').style.display='none'">بستن ✕</button>
 <h2>ورود به GameZone</h2>
-<input id="username" placeholder="نام بازیکن">
-<button class="play" onclick="login()">ورود نمایشی</button>
+<input id="username" type="email" placeholder="ایمیل">
+<input id="password" type="password" placeholder="رمز عبور">
+<button class="play" onclick="login()">ورود</button>
+<button class="play" onclick="register()">ثبت‌نام</button>
 </div>
 </div>
 <script>
@@ -150,12 +152,32 @@ let a=["چپ","وسط","راست"][Math.floor(Math.random()*3)];
 document.getElementById("footballResult").innerText=x===a?"گل زدی!":"دروازه‌بان گرفت!";
 if(x!==a)addScore(5);
 }
-function login(){
-let name=document.getElementById("username").value.trim();
-if(!name)return alert("نامت رو وارد کن");
-document.getElementById("profileName").innerText="بازیکن: "+name;
-document.getElementById("loginModal").style.display="none";
+async function login(){
+  const email = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+    alert("ایمیل و رمز عبور را وارد کن");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if(error){
+    alert("ورود ناموفق بود: " + error.message);
+    return;
+  }
+
+  document.getElementById("profileName").innerText =
+    "بازیکن: " + data.user.email;
+
+  document.getElementById("loginModal").style.display = "none";
+  alert("با موفقیت وارد شدی!");
 }
+
 function openLogin(){document.getElementById("loginModal").style.display="grid"}
 function memoryGame(){
 let a=["🍎","🚗","⚽","🐱","🍎","🚗","⚽","🐱"].sort(()=>Math.random()-.5),first=null,done=0;
