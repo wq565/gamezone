@@ -177,7 +177,32 @@ async function login(){
   document.getElementById("loginModal").style.display = "none";
   alert("با موفقیت وارد شدی!");
 }
+async function register(){
+  const email = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
 
+  if(!email || !password){
+    alert("ایمیل و رمز عبور را وارد کن");
+    return;
+  }
+
+  if(password.length < 6){
+    alert("رمز عبور باید حداقل ۶ کاراکتر باشد");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password
+  });
+
+  if(error){
+    alert("ثبت‌نام ناموفق بود: " + error.message);
+    return;
+  }
+
+  alert("ثبت‌نام انجام شد! ایمیلت را برای تأیید بررسی کن.");
+}
 function openLogin(){document.getElementById("loginModal").style.display="grid"}
 function memoryGame(){
 let a=["🍎","🚗","⚽","🐱","🍎","🚗","⚽","🐱"].sort(()=>Math.random()-.5),first=null,done=0;
