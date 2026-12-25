@@ -87,10 +87,12 @@ footer{text-align:center;padding:35px;color:#8793ad}
 <div class="modal-box">
 <button class="close" onclick="document.getElementById('loginModal').style.display='none'">بستن ✕</button>
 <h2>ورود به GameZone</h2>
-<input id="username" type="email" placeholder="ایمیل">
-<input id="password" type="password" placeholder="رمز عبور">
+<input id="username" type="email" placeholder="ایمیل"
+ <input id="password" type="password" placeholder="رمز عبور">
+<button class="play" type="button" onclick="togglePassword()">👁 نمایش رمز</button>
 <button class="play" onclick="login()">ورود</button>
 <button class="play" onclick="register()">ثبت‌نام</button>
+ <button class="play" type="button" onclick="resetPassword()">فراموشی رمز عبور</button>
 </div>
 </div>
 <script>
@@ -203,6 +205,25 @@ async function register(){
 
   alert("ثبت‌نام انجام شد! ایمیلت را برای تأیید بررسی کن.");
 }
+async function resetPassword(){
+  const email = document.getElementById("username").value.trim();
+
+  if(!email){
+    alert("اول ایمیلت رو وارد کن");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://wq565.github.io/gamezone/"
+  });
+
+  if(error){
+    alert("خطا در ارسال لینک: " + error.message);
+    return;
+  }
+
+  alert("لینک بازیابی رمز به ایمیلت ارسال شد!");
+   } 
 function openLogin(){document.getElementById("loginModal").style.display="grid"}
 function memoryGame(){
 let a=["🍎","🚗","⚽","🐱","🍎","🚗","⚽","🐱"].sort(()=>Math.random()-.5),first=null,done=0;
